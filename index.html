@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden; /* 防止按钮跑出屏幕产生滚动条 */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            min-width: 350px;
+            transition: all 0.5s ease;
+        }
+
+        .bear-icon {
+            font-size: 80px;
+            display: inline-block;
+            animation: bounce 2s infinite ease-in-out;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px; /* 初始左右间距 */
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px; /* 圆嘟嘟的形状 */
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s;
+            z-index: 10;
+        }
+
+        /* Q弹反馈 */
+        .btn:active {
+            transform: scale(0.9);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #888;
+            /* 初始状态不设置 absolute，让它乖乖待在右边 */
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scaleX(1); }
+            50% { transform: translateY(-20px) scaleX(1.05); }
+        }
+
+        .hidden { display: none; }
+
+        #successCard h1 { color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="bear-icon">🐻</div>
+        <h1>Joshua, will you be my Valentine?</h1>
+        
+        <div class="buttons-wrapper">
+            <button class="btn" id="yesBtn" onclick="celebrate()">Yes</button>
+            <button class="btn" id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="successCard">
+        <div class="bear-icon">🥰</div>
+        <h1>Yay! I knew it! 💖</h1>
+        <p>Looking forward to our date!</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const mainCard = document.getElementById('mainCard');
+
+        function moveButton() {
+            // 第一次触发时，将其改为绝对定位，防止它撑开容器
+            if (noBtn.style.position !== 'absolute') {
+                noBtn.style.position = 'absolute';
+            }
+
+            // 计算逃跑范围（限制在窗口内，避免跑出屏幕）
+            const padding = 50;
+            const maxWidth = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxWidth));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxHeight));
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('successCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
